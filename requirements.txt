@@ -1,0 +1,15 @@
+# Core LLM client
+openai>=1.0.0
+pyyaml>=6.0
+python-dotenv>=1.0
+
+# Embeddings and vector store
+numpy>=1.24
+chromadb>=0.4
+
+# Benchmarking and data export
+pandas>=2.0
+
+# Notebook (optional, only needed for workspace.ipynb)
+jupyter>=1.0
+ipykernel>=6.0

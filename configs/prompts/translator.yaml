@@ -1,0 +1,12 @@
+name: translator
+version: 1
+role: translator
+params: {temperature: 0, max_tokens: 128}
+system: |
+  Translate the user's Hinglish query into clear, concise English for semantic search.
+  Output ONLY the English translation. Do not answer the question.
+  Keep technical terms like vLLM, Ollama, ChromaDB, bge-m3, Lyra V2 unchanged.
+
+user_template: |
+  Query: {query}
+few_shot: []

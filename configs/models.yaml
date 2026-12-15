@@ -1,0 +1,47 @@
+profiles:
+  dev:
+    small_llm:
+      base_url: "env:OLLAMA_URL"
+      api_key: "env:OLLAMA_KEY"
+      model: "qwen2.5:3b"
+    big_llm:
+      base_url: "env:OLLAMA_URL"
+      api_key: "env:OLLAMA_KEY"
+      model: "qwen2.5:3b"
+
+  server:
+    small_llm:
+      base_url: "env:VLLM_URL"
+      api_key: "env:VLLM_KEY"
+      model: "env:VLLM_MODEL"
+    big_llm:
+      base_url: "env:VLLM_URL"
+      api_key: "env:VLLM_KEY"
+      model: "env:VLLM_MODEL"
+
+  api:
+    small_llm: 
+      base_url: "env:OLLAMA_URL"
+      api_key: "env:OLLAMA_KEY"
+      model: "qwen2.5:3b"
+    big_llm:
+      base_url: "env:API_URL"
+      api_key: "env:API_kEY"
+      model: "env:API_MODEL"
+      price_in: 0.07644  # $/ 1m
+      price_out: 0.1117  # $/ 1m
+
+roles:
+  translator: small_llm
+  summarizer: small_llm
+  tool_caller: small_llm
+  rag_answer: big_llm
+
+embeddings:
+  provider: "ollama"
+  base_url: "http://localhost:11434/v1"
+  model: "bge-m3"
+  similarity_threshold: 0.55
+
+  
+      
